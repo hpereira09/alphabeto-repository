@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaBeto LLC — Governance • Capital • Cross-Border</title>
+  <meta name="description" content="AlphaBeto LLC: governance implementation, financial analysis, bank & investor interfacing, and capital raising (equity & debt) for the real economy." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <style>
+    :root{
+      --bg:#f7faf7;
+      --card:#ffffff;
+      --muted:#e3efe3;
+      --text:#0f1a12;
+      --soft:#4b6252;
+      --primary:#365a3b;
+      --primary-2:#4e7a58;
+      --accent:#edb67a;
+      --link:#2f6f44;
+      --shadow:0 10px 30px rgba(20,40,25,.08);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+    a{color:var(--link);text-decoration:none}
+    .container{width:min(1160px,94%);margin-inline:auto}
+
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--muted)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary-2),var(--accent));box-shadow:var(--shadow);font-weight:800;color:#0f1a12}
+    .logo-img{width:40px;height:40px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--muted);display:block}
+    .brand h1{font-size:18px;margin:0;color:var(--primary)}
+    nav ul{display:flex;gap:16px;list-style:none;padding:0;margin:0}
+    nav a{padding:8px 12px;border-radius:12px}
+    nav a:hover{background:var(--muted)}
+
+    .lang{display:flex;gap:8px;align-items:center}
+    .flag{cursor:pointer;border:1px solid var(--muted);padding:6px 10px;border-radius:12px;background:#fff}
+    .flag.active{outline:2px solid var(--primary)}
+
+    .hero{padding:80px 0 60px}
+    .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:#ecf6ec;color:var(--primary);border:1px solid var(--muted);margin-bottom:14px;font-weight:600}
+    .hero h2{font-size:42px;line-height:1.12;margin:0 0 14px;color:var(--primary)}
+    .hero p{color:var(--soft);margin:0 0 20px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--muted);background:#fff;color:var(--text);cursor:pointer;transition:.2s}
+    .btn.primary{background:linear-gradient(135deg,var(--primary-2),var(--accent));color:#0f1a12;border-color:transparent;font-weight:700}
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+
+    .card{background:var(--card);border:1px solid var(--muted);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .section{padding:60px 0}
+    .section h3{font-size:26px;margin:0 0 10px;color:var(--primary)}
+    .section p.lead{color:var(--soft);margin:0 0 24px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+    .tile{padding:18px;border-radius:16px;border:1px solid var(--muted);background:linear-gradient(135deg,#ffffff,#fbfefb)}
+    .tile h4{margin:0 0 6px;font-size:18px;color:var(--primary)}
+    .tile p{margin:0;color:var(--soft)}
+
+    .contact form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--muted);background:#fff;color:var(--text)}
+    textarea{min-height:110px;resize:vertical}
+    label{font-size:13px;color:var(--soft)}
+
+    footer{border-top:1px solid var(--muted);padding:24px 0;color:var(--soft)}
+
+    .profile-wrap{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+    .profile-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:1px solid var(--muted);box-shadow:var(--shadow)}
+
+    @media (max-width:920px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .profile-wrap{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" id="brand">
+        <img src="assets/company_logo.webp" alt="AlphaBeto Logo" class="logo-img">
+        <div class="logo">AB</div>
+        <h1 data-i18n="brand">AlphaBeto LLC</h1>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+          <li><a href="#services" data-i18n="nav_services">Services</a></li>
+          <li><a href="#sectors" data-i18n="nav_sectors">Sectors</a></li>
+          <li><a href="#who-we-are" id="nav-who" data-i18n="nav_who">Who We Are</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang" aria-label="Language">
+        <button class="flag active" id="flag-en" title="English">🇺🇸</button>
+        <button class="flag" id="flag-pt" title="Português">🇧🇷</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker" data-i18n="kicker">Governance • Capital • Cross-Border</span>
+          <h2 data-i18n="headline">Clear pathways to capital and governance across key real-economy sectors.</h2>
+          <p data-i18n="subhead">AlphaBeto is a consulting firm providing governance implementation, financial analysis, bank & investor interfacing, and capital raising (equity & debt). We operate across sectors with particular focus on agribusiness, real estate, infrastructure, mining, and strategic services.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact" data-i18n="cta_intro">Request an intro call →</a>
+            <a class="btn" href="#services" data-i18n="cta_services">Explore services</a>
+          </div>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3 style="margin-top:0" data-i18n="who_card_title">Who We Are (at a glance)</h3>
+          <p data-i18n="who_card_body">Led by <a href="https://www.linkedin.com/in/hupereira/" target="_blank" rel="noopener">Humberto Alexander Pereira</a>, AlphaBeto blends disciplined governance with hands-on execution to move complex transactions forward across the U.S. and LATAM.</p>
+          <div class="cta"><a class="btn" href="#who-we-are" id="hero-who" data-i18n="who_card_cta">Read full profile →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About on Landing -->
+    <section class="section" id="about">
+      <div class="container">
+        <h3 data-i18n="about_title">About Us</h3>
+        <p class="lead" data-i18n="about_body">AlphaBeto LLC is a consulting and advisory firm dedicated to governance implementation, financial analysis, bank & investor interfacing, and capital raising solutions for the real economy. With a focus on agribusiness, real estate, infrastructure, mining, and strategic services, the firm connects high-quality projects with trusted capital partners across the U.S., Brazil, and Latin America.</p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <h3 data-i18n="services_title">Services</h3>
+        <p class="lead" data-i18n="services_lead">Institutional-grade preparation, market access, and governance for capital-intensive ventures.</p>
+        <div class="grid-3">
+          <div class="tile">
+            <h4 data-i18n="svc_gov_title">Governance Implementation</h4>
+            <p data-i18n="svc_gov_body">We set up investor-grade governance: policy suite, board cadence and packs, internal controls, compliance playbooks, risk register, delegation of authority and audit readiness. We coordinate adoption with executives, the board and investors so the model is documented, sustainable and trusted.</p>
+          </div>
+          <div class="tile">
+            <h4 data-i18n="svc_pkg_title">Financial Analysis</h4>
+            <p data-i18n="svc_pkg_body">We turn your numbers into a clear investment case. We assess financial health, rebuild models, KPIs and covenant logic, and prepare feasibility studies and valuations. We assemble a bank-ready pack with the IC memo, model, supporting schedules and a clean data room so lenders and equity investors can underwrite fast.</p>
+          </div>
+          <div class="tile">
+            <h4 data-i18n="svc_iface_title">Bank & Investor Interfacing</h4>
+            <p data-i18n="svc_iface_body">Your story, in committee language. We prepare the narrative, materials and Q&A that resonate with credit committees and investment teams. We run diligence and negotiations end to end and coordinate outreach through our network of banks, funds and family offices.</p>
+          </div>
+          <div class="tile">
+            <h4 data-i18n="svc_capital_title">Capital Solutions (Debt & Equity)</h4>
+            <p data-i18n="svc_capital_body">We design the path to capital that fits your maturity and cash profile—term loans, revolvers, ABL, project and equipment finance—or equity via JVs, growth rounds and co-investment. We benchmark terms, shortlist partners, manage outreach and close.</p>
+          </div>
+          <div class="tile">
+            <h4 data-i18n="svc_cross_title">Cross-Border Advisory</h4>
+            <p data-i18n="svc_cross_body">With an active presence in the U.S. and Brazil, we structure efficient US–LATAM flows for investments, acquisitions and financings. We map tax-aware routes, entity setup and regulatory requirements, and connect clients with investor groups and service providers in each market.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sectors -->
+    <section class="section" id="sectors">
+      <div class="container">
+        <h3 data-i18n="sectors_title">Sectors</h3>
+        <p class="lead" data-i18n="sectors_lead">Focused on the real economy—agriculture, property, infrastructure, natural resources, and more.</p>
+        <div class="grid-3">
+          <div class="tile"><h4 data-i18n="sec_agro">Agribusiness</h4><p data-i18n="sec_agro_body">We understand that governance and access to capital can be hard even for mid-sized and large agribusinesses. We put investor-grade governance in place across the chain: policy design, internal controls, board formation and cadence, audit coordination and compliance rollout. Operations become documented, resilient and lender ready. We also review financial health and support debt and equity raises so banks and investors can underwrite with confidence.</p></div>
+          <div class="tile"><h4 data-i18n="sec_infra">Infrastructure</h4><p data-i18n="sec_infra_body">We create bankable frameworks for ports, logistics corridors, energy and transport. This includes governance setup, commercial and concession agreements, project finance modeling and data rooms. We coordinate with lenders, multilaterals and strategic capital to reach close.</p></div>
+          <div class="tile"><h4 data-i18n="sec_re">Real Estate</h4><p data-i18n="sec_re_body">We bring deep U.S. real estate financing experience across commercial and residential. We support financial modeling, market analysis and lender-ready documentation. We structure and raise debt, manage bank interfacing end to end, and for investors seeking U.S. real estate exposure, we evaluate opportunities and connect capital to credible projects.</p></div>
+          <div class="tile"><h4 data-i18n="sec_mining">Mining</h4><p data-i18n="sec_mining_body">We install investor-grade governance from exploration through operations. We define policies and controls, coordinate audits and roll out compliance. We guide clients on licensing (what to obtain, where and why), including NI 43-101 technical reports, so projects are investor ready for international capital. We also review financial health and support debt and equity raises, connecting opportunities, including rare earths, with banks, funds and strategic investors.</p></div>
+          <div class="tile"><h4 data-i18n="sec_services">Services</h4><p data-i18n="sec_services_body">We have broad experience in the services economy and know its layered challenges. We provide governance, financial and business advisory tailored to your objectives, aligning operations, controls and growth with the right capital strategy.</p></div>
+          <div class="tile"><h4 data-i18n="sec_other">Other Sectors</h4><p data-i18n="sec_other_body">Many industries face the same needs: capital raising, governance and investor access. We prepare your company to meet institutional standards, position the opportunity and connect it with the right capital partner.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who We Are (separate page-like section) -->
+    <section class="section" id="who-we-are" style="display:none;">
+      <div class="container">
+        <div class="profile-wrap">
+          <img src="assets/profile.jpeg" alt="Humberto Alexander Pereira headshot" class="profile-photo" />
+          <div>
+            <h3 data-i18n="who_title" style="margin:0;color:var(--primary)">Who We Are</h3>
+            <div style="font-size:14px;color:var(--soft)">Biography and leadership</div>
+          </div>
+        </div>
+        <p data-i18n="who_p1">Leading the firm is <strong><a href="https://www.linkedin.com/in/hupereira/" target="_blank" rel="noopener">Humberto Alexander Pereira</a></strong>, a seasoned executive in structured lending, business development, investment banking, and M&A, with over two decades of global experience across finance, banking, and technology.</p>
+        <p data-i18n="who_p2">Humberto began his career as an auditor and M&A advisor at <strong>EY</strong> and <strong>PWC</strong>, building a strong foundation in financial analysis, corporate structuring and strategic advisory for complex transactions. He later held senior leadership roles at <strong>Citigroup</strong>, where he designed and executed sophisticated multi-jurisdiction structured lending solutions—most notably securing several hundred million dollars in financing for Ultra High Net Worth clients—and led significant budgets and digital strategy implementations.</p>
+        <p data-i18n="who_p3">His track record includes managing white-label lending platforms for fintechs and major Brazilian corporations, achieving a threefold expansion of lending portfolios and doubling revenues. In M&A, Humberto has been instrumental from the first investor pitch to close. He also led major debt financings in commercial and residential real estate across key U.S. markets.</p>
+        <div class="cta" style="margin-top:18px"><a class="btn" href="#home" id="who-back" data-i18n="who_back">← Back to Home</a></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <h3 data-i18n="contact_title">Let’s talk</h3>
+            <p class="lead" data-i18n="contact_lead">Share your objectives and we’ll propose the next steps toward funding and execution.</p>
+            <div class="tile">
+              <p><strong data-i18n="contact_email_lbl">Email</strong><br><a href="mailto:humberto@alphabeto.us">humberto@alphabeto.us</a></p>
+              <p><strong data-i18n="contact_phone_lbl">Phone / WhatsApp</strong><br><a href="tel:+17863751337">+1 (786) 375-1337</a></p>
+              <p><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/hupereira/" target="_blank" rel="noopener" data-i18n="contact_linkedin">Connect with Humberto</a></p>
+              <div class="cta">
+                <a class="btn primary" href="mailto:humberto@alphabeto.us?subject=AlphaBeto%20—%20Intro%20Call&body=Hi%20Humberto%2C%20I%27d%20like%20to%20discuss%20...">Email</a>
+                <a class="btn" href="https://wa.me/17863751337?text=Hi%20Humberto%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20AlphaBeto." target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn" href="tel:+17863751337">Call</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="padding:18px">
+              <form action="#" method="POST" onsubmit="alert('Thanks! This is a static demo.'); return false;">
+                <label for="name" data-i18n="form_name">Name</label>
+                <input id="name" name="name" required />
+                <label for="email" data-i18n="form_email">Email</label>
+                <input id="email" type="email" name="email" required />
+                <label for="company" data-i18n="form_company">Company</label>
+                <input id="company" name="company" />
+                <label for="message" data-i18n="form_message">Project & goals</label>
+                <textarea id="message" name="message" required></textarea>
+                <button class="btn primary" type="submit" data-i18n="form_send">Send message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>© <span id="year"></span> AlphaBeto LLC. <span data-i18n="rights">All rights reserved.</span></div>
+        <div><span data-i18n="privacy">Privacy</span> • <span data-i18n="terms">Terms</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple router for Who We Are
+    const who = document.getElementById('who-we-are');
+    const mainSections = Array.from(document.querySelectorAll('main > section')).filter(s=>s.id!=="who-we-are");
+    function showWho(show){
+      if(show){
+        who.style.display='';
+        mainSections.forEach(s=>{ if(s.id!=="who-we-are") s.style.display='none'; });
+        window.scrollTo({top:0,behavior:'smooth'});
+      }else{
+        who.style.display='none';
+        mainSections.forEach(s=> s.style.display='');
+      }
+    }
+    function route(){
+      if(location.hash==='#who-we-are'){ showWho(true); } else { showWho(false); }
+    }
+    document.getElementById('nav-who')?.addEventListener('click', ()=> setTimeout(route,0));
+    document.getElementById('hero-who')?.addEventListener('click', ()=> setTimeout(route,0));
+    document.getElementById('who-back')?.addEventListener('click', ()=>{ setTimeout(()=>{ location.hash=''; route(); }, 0); });
+    window.addEventListener('hashchange', route);
+    route();
+
+    // i18n dictionary (EN/PT)
+    const dict = {
+      en:{
+        brand:"AlphaBeto LLC",
+        nav_about:"About Us", nav_services:"Services", nav_sectors:"Sectors", nav_who:"Who We Are", nav_contact:"Contact",
+        kicker:"Governance • Capital • Cross-Border",
+        headline:"Clear pathways to capital and governance across key real-economy sectors.",
+        subhead:"AlphaBeto is a consulting firm providing governance implementation, financial analysis, bank & investor interfacing, and capital raising (equity & debt). We operate across sectors with particular focus on agribusiness, real estate, infrastructure, mining, and strategic services.",
+        cta_intro:"Request an intro call →", cta_services:"Explore services",
+        who_card_title:"Who We Are (at a glance)",
+        who_card_body:"Led by Humberto Alexander Pereira, AlphaBeto blends disciplined governance with hands-on execution to move complex transactions forward across the U.S. and LATAM.",
+        who_card_cta:"Read full profile →",
+        about_title:"About Us",
+        about_body:"AlphaBeto LLC is a consulting and advisory firm dedicated to governance implementation, financial analysis, bank & investor interfacing, and capital raising solutions for the real economy. With a focus on agribusiness, real estate, infrastructure, mining, and strategic services, the firm connects high-quality projects with trusted capital partners across the U.S., Brazil, and Latin America.",
+        services_title:"Services", services_lead:"Institutional-grade preparation, market access, and governance for capital-intensive ventures.",
+        svc_gov_title:"Governance Implementation", svc_gov_body:"We set up investor-grade governance: policy suite, board cadence and packs, internal controls, compliance playbooks, risk register, delegation of authority and audit readiness. We coordinate adoption with executives, the board and investors so the model is documented, sustainable and trusted.",
+        svc_pkg_title:"Financial Analysis", svc_pkg_body:"We turn your numbers into a clear investment case. We assess financial health, rebuild models, KPIs and covenant logic, and prepare feasibility studies and valuations. We assemble a bank-ready pack with the IC memo, model, supporting schedules and a clean data room so lenders and equity investors can underwrite fast.",
+        svc_iface_title:"Bank & Investor Interfacing", svc_iface_body:"Your story, in committee language. We prepare the narrative, materials and Q&A that resonate with credit committees and investment teams. We run diligence and negotiations end to end and coordinate outreach through our network of banks, funds and family offices.",
+        svc_capital_title:"Capital Solutions (Debt & Equity)", svc_capital_body:"We design the path to capital that fits your maturity and cash profile—term loans, revolvers, ABL, project and equipment finance—or equity via JVs, growth rounds and co-investment. We benchmark terms, shortlist partners, manage outreach and close.",
+        svc_cross_title:"Cross-Border Advisory", svc_cross_body:"With an active presence in the U.S. and Brazil, we structure efficient US–LATAM flows for investments, acquisitions and financings. We map tax-aware routes, entity setup and regulatory requirements, and connect clients with investor groups and service providers in each market.",
+        sectors_title:"Sectors", sectors_lead:"Focused on the real economy—agriculture, property, infrastructure, natural resources, and more.",
+        sec_agro:"Agribusiness", sec_agro_body:"We understand that governance and access to capital can be hard even for mid-sized and large agribusinesses. We put investor-grade governance in place across the chain: policy design, internal controls, board formation and cadence, audit coordination and compliance rollout. Operations become documented, resilient and lender ready. We also review financial health and support debt and equity raises so banks and investors can underwrite with confidence.",
+        sec_infra:"Infrastructure", sec_infra_body:"We create bankable frameworks for ports, logistics corridors, energy and transport. This includes governance setup, commercial and concession agreements, project finance modeling and data rooms. We coordinate with lenders, multilaterals and strategic capital to reach close.",
+        sec_re:"Real Estate", sec_re_body:"We bring deep U.S. real estate financing experience across commercial and residential. We support financial modeling, market analysis and lender-ready documentation. We structure and raise debt, manage bank interfacing end to end, and for investors seeking U.S. real estate exposure, we evaluate opportunities and connect capital to credible projects.",
+        sec_mining:"Mining", sec_mining_body:"We install investor-grade governance from exploration through operations. We define policies and controls, coordinate audits and roll out compliance. We guide clients on licensing (what to obtain, where and why), including NI 43-101 technical reports, so projects are investor ready for international capital. We also review financial health and support debt and equity raises, connecting opportunities, including rare earths, with banks, funds and strategic investors.",
+        sec_services:"Services", sec_services_body:"We have broad experience in the services economy and know its layered challenges. We provide governance, financial and business advisory tailored to your objectives, aligning operations, controls and growth with the right capital strategy.",
+        sec_other:"Other Sectors", sec_other_body:"Many industries face the same needs: capital raising, governance and investor access. We prepare your company to meet institutional standards, position the opportunity and connect it with the right capital partner.",
+        who_title:"Who We Are",
+        who_p1:"Leading the firm is Humberto Alexander Pereira, a seasoned executive in structured lending, business development, investment banking, and M&A, with over two decades of global experience across finance, banking, and technology.",
+        who_p2:"Humberto began his career as an auditor and M&A advisor at EY and PWC, building a strong foundation in financial analysis, corporate structuring and strategic advisory for complex transactions. He later held senior leadership roles at Citigroup, where he designed and executed sophisticated multi-jurisdiction structured lending solutions—most notably securing several hundred million dollars in financing for Ultra High Net Worth clients—and led significant budgets and digital strategy implementations.",
+        who_p3:"His track record includes managing white-label lending platforms for fintechs and major Brazilian corporations, achieving a threefold expansion of lending portfolios and doubling revenues. In M&A, Humberto has been instrumental from the first investor pitch to close. He also led major debt financings in commercial and residential real estate across key U.S. markets.",
+        who_back:"← Back to Home",
+        contact_title:"Let’s talk", contact_lead:"Share your objectives and we’ll propose the next steps toward funding and execution.",
+        contact_email_lbl:"Email", contact_phone_lbl:"Phone / WhatsApp", contact_linkedin:"Connect with Humberto",
+        form_name:"Name", form_email:"Email", form_company:"Company", form_message:"Project & goals", form_send:"Send message",
+        rights:"All rights reserved.", privacy:"Privacy", terms:"Terms"
+      },
+      pt:{
+        brand:"AlphaBeto LLC",
+        nav_about:"Sobre", nav_services:"Serviços", nav_sectors:"Setores", nav_who:"Quem Somos", nav_contact:"Contato",
+        kicker:"Governança • Capital • Cross-Border",
+        headline:"Caminhos claros para capital e governança nos principais setores da economia real.",
+        subhead:"A AlphaBeto é uma consultoria que implementa governança, realiza análise financeira, faz a interface com bancos e investidores e estrutura captação (equity e dívida). Atuamos em vários setores, com foco em agronegócio, real estate, infraestrutura, mineração e serviços estratégicos.",
+        cta_intro:"Solicitar uma call →", cta_services:"Ver serviços",
+        who_card_title:"Quem Somos (em resumo)",
+        who_card_body:"Liderada por Humberto Alexander Pereira, a AlphaBeto combina governança disciplinada com execução prática para avançar transações complexas na LATAM e nos EUA.",
+        who_card_cta:"Ler perfil completo →",
+        about_title:"Sobre",
+        about_body:"A AlphaBeto LLC é uma firma de consultoria dedicada à implementação de governança, análise financeira, interface com bancos e investidores e captação de recursos para a economia real. Com foco em agronegócio, real estate, infraestrutura, mineração e serviços estratégicos, conectamos projetos de alta qualidade a parceiros de capital confiáveis no Brasil, nos EUA e na América Latina.",
+        services_title:"Serviços", services_lead:"Preparação em padrão institucional, acesso a mercado e governança para empreendimentos intensivos em capital.",
+        svc_gov_title:"Implementação de Governança", svc_gov_body:"Implementamos governança em padrão investidor: políticas, ritmo e materiais de conselho, controles internos, playbooks de compliance, matriz de riscos, alçadas de decisão e prontidão para auditoria. Coordenamos a adoção com executivos, conselho e investidores para que o modelo fique documentado, sustentável e confiável.",
+        svc_pkg_title:"Análise Financeira", svc_pkg_body:"Transformamos números em uma tese clara de investimento. Avaliamos a saúde financeira, reconstruímos modelos, KPIs e cláusulas (covenants) e preparamos estudos de viabilidade e avaliação. Montamos um pacote pronto para bancos com memo para comitê, modelo, anexos e data room organizado para avaliação ágil.",
+        svc_iface_title:"Interface com Bancos e Investidores", svc_iface_body:"Sua história, no idioma do comitê. Preparamos narrativa, materiais e Q&A que dialogam com comitês de crédito e times de investimento. Conduzimos diligência e negociação ponta a ponta e coordenamos o outreach por meio da nossa rede de bancos, fundos e family offices.",
+        svc_capital_title:"Soluções de Capital (Dívida & Equity)", svc_capital_body:"Desenhamos o caminho de captação que combina com sua maturidade e perfil de caixa — term loans, revolvers, ABL, project e equipment finance — ou equity via JVs, rodadas de crescimento e co-investment. Comparamos termos, selecionamos parceiros, conduzimos o outreach e fechamos.",
+        svc_cross_title:"Advisory Cross-Border", svc_cross_body:"Com presença ativa nos EUA e no Brasil, estruturamos fluxos eficientes Brasil–EUA para investimentos, aquisições e financiamentos. Mapeamos caminhos tributários, abertura societária e requisitos regulatórios e conectamos clientes a grupos de investidores e prestadores de serviço em cada mercado.",
+        sectors_title:"Setores", sectors_lead:"Foco na economia real — agro, imóveis, infraestrutura, recursos naturais e mais.",
+        sec_agro:"Agronegócio", sec_agro_body:"Sabemos que governança e acesso a capital são desafios até para empresas médias e grandes. Implementamos governança em toda a cadeia: políticas, controles internos, formação e ritmo de conselho, coordenação de auditoria e implantação de compliance. As operações ficam documentadas, resilientes e prontas para credores. Também avaliamos a saúde financeira e apoiamos captações de dívida e equity.",
+        sec_infra:"Infraestrutura", sec_infra_body:"Estruturamos frameworks bancáveis para portos, corredores logísticos, energia e transporte. Inclui governança, acordos comerciais e de concessão, modelagem de project finance e data room. Coordenamos com credores, multilaterais e capital estratégico até o fechamento.",
+        sec_re:"Real Estate", sec_re_body:"Temos experiência em financiamento imobiliário nos EUA, comercial e residencial. Fazemos modelagem financeira, análise de mercado e materiais prontos para credores. Estruturamos e captamos dívida, conduzimos a interface com bancos e avaliamos oportunidades para investidores.",
+        sec_mining:"Mineração", sec_mining_body:"Implementamos governança em padrão investidor da exploração à operação. Definimos políticas e controles, coordenamos auditorias e implantamos compliance. Orientamos sobre licenças (quais obter, onde e por que), incluindo relatórios técnicos NI 43-101, para deixar o projeto investor ready e atrativo a capital internacional. Conectamos oportunidades, inclusive em terras raras, a bancos, fundos e investidores estratégicos.",
+        sec_services:"Serviços", sec_services_body:"Temos ampla experiência no setor de serviços e entendemos seus desafios em várias camadas. Oferecemos governança, advisory financeiro e business advisory sob medida, alinhando operação, controles e crescimento à estratégia de capital certa.",
+        sec_other:"Outros Setores", sec_other_body:"Muitos setores compartilham as mesmas dores: captação de recursos, governança e acesso a investidores. Preparamos sua empresa para o padrão institucional, posicionamos a oportunidade e conectamos ao parceiro de capital certo.",
+        who_title:"Quem Somos",
+        who_p1:"À frente da firma está Humberto Alexander Pereira, executivo experiente em crédito estruturado, desenvolvimento de negócios, investment banking e M&A, com mais de duas décadas de atuação global.",
+        who_p2:"Humberto iniciou a carreira como auditor e advisor de M&A na EY e na PWC, consolidando base em análise financeira, estrutura societária e estratégia. Depois, liderou no Citigroup soluções sofisticadas de crédito estruturado multi-jurisdição e iniciativas de orçamento e transformação digital.",
+        who_p3:"Geriu plataformas de crédito white-label para fintechs e grandes corporações brasileiras, triplicando carteiras e dobrando receitas. Em M&A, atuou do pitch ao fechamento e liderou financiamentos relevantes em real estate nos EUA.",
+        who_back:"← Voltar para o início",
+        contact_title:"Vamos conversar", contact_lead:"Conte seus objetivos e enviaremos próximos passos para funding e execução.",
+        contact_email_lbl:"Email", contact_phone_lbl:"Telefone / WhatsApp", contact_linkedin:"Conectar com o Humberto",
+        form_name:"Nome", form_email:"Email", form_company:"Empresa", form_message:"Projeto e objetivos", form_send:"Enviar mensagem",
+        rights:"Todos os direitos reservados.", privacy:"Privacidade", terms:"Termos"
+      }
+    };
+
+    function setLang(lang){
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(dict[lang][key]!==undefined){ el.innerHTML = dict[lang][key]; }
+      });
+      document.getElementById('flag-en').classList.toggle('active', lang==='en');
+      document.getElementById('flag-pt').classList.toggle('active', lang==='pt');
+      localStorage.setItem('alphabeto_lang', lang);
+    }
+
+    const saved = localStorage.getItem('alphabeto_lang');
+    setLang(saved === 'pt' ? 'pt' : 'en');
+
+    // Who We Are "routing"
+    function route(){ if(location.hash==='#who-we-are'){ who.style.display=''; document.querySelectorAll('main > section:not(#who-we-are)').forEach(s=>s.style.display='none'); } else { who.style.display='none'; document.querySelectorAll('main > section').forEach(s=>{ if(s.id!=='who-we-are') s.style.display=''; }); } }
+    document.getElementById('flag-en').addEventListener('click', ()=> setLang('en'));
+    document.getElementById('flag-pt').addEventListener('click', ()=> setLang('pt'));
+    document.getElementById('nav-who')?.addEventListener('click', ()=> setTimeout(route,0));
+    document.getElementById('hero-who')?.addEventListener('click', ()=> setTimeout(route,0));
+    document.getElementById('who-back')?.addEventListener('click', ()=>{ setTimeout(()=>{ location.hash=''; route(); }, 0); });
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
+</body>
+</html>
